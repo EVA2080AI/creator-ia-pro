@@ -208,12 +208,23 @@ export default function SectorPublico() {
         <div className="container px-6 mx-auto max-w-5xl">
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-900 dark:text-zinc-100 font-display mb-3">Así se ve una recomendación</h2>
           <p className="text-zinc-500 dark:text-zinc-400 mb-8 max-w-2xl">Ejemplo ilustrativo con datos inventados. Primero el resumen para el comité; el detalle y las citas vienen debajo.</p>
+          <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+            <figure className="mx-auto w-full max-w-md lg:max-w-none">
+              <div className="overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-xl shadow-black/10">
+                <div className="flex items-center gap-1.5 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 px-4 py-2.5" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" /><span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" /><span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                  <span className="ml-3 text-[11px] text-zinc-500">creator-ia.com/a/licitaciones</span>
+                </div>
+                <img src="/sector-publico/experto-licitaciones.jpg" alt="Pantalla del Experto Licitaciones en Creator IA, con las ideas para empezar: extraer los criterios del pliego, evaluar propuestas con una matriz, buscar banderas rojas y redactar el borrador del informe" width={680} height={640} loading="lazy" className="block w-full h-auto" />
+              </div>
+              <figcaption className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">El Experto Licitaciones dentro de Creator IA. Pantalla real del producto.</figcaption>
+            </figure>
           <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-xl shadow-black/5 overflow-hidden">
             <div className="flex items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-6 py-3">
               <p className="text-sm font-black font-display text-zinc-900 dark:text-zinc-100">Resumen ejecutivo para el comité</p>
               <span className="rounded-full bg-[#A855F7]/10 px-3 py-1 text-[11px] font-bold text-[#7E22CE] dark:text-[#C084FC]">Borrador</span>
             </div>
-            <div className="grid gap-6 p-6 md:grid-cols-[1.2fr_1fr]">
+            <div className="grid gap-6 p-6">
               <ul className="space-y-3 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
                 <li><strong className="text-zinc-900 dark:text-zinc-100">Orden de elegibilidad sugerido:</strong> A, luego B. C no cumple un requisito no subsanable.</li>
                 <li><strong className="text-zinc-900 dark:text-zinc-100">Por qué:</strong> A cumple todos los habilitantes; B cumple si subsana el certificado de la p. 7; C no alcanza la liquidez mínima del pliego (1,1 frente a 1,2).</li>
@@ -229,6 +240,7 @@ export default function SectorPublico() {
             <p className="border-t border-zinc-100 dark:border-zinc-800 px-6 py-3 text-xs italic text-zinc-500 dark:text-zinc-400">
               Apoyo a la evaluación: la decisión corresponde al comité evaluador y al ordenador del gasto; valide con su asesoría jurídica.
             </p>
+          </div>
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a href="#solicitud" className="inline-flex h-12 items-center gap-2 rounded-2xl bg-primary px-7 text-sm font-black uppercase tracking-widest text-primary-foreground shadow-lg shadow-black/10 hover:bg-primary/90 transition-colors">
