@@ -21,8 +21,10 @@ interface NavLink {
  * públicas (landing, legales, ayuda) son claras siempre y una barra oscura encima de
  * una página blanca se ve rota. Lo activa /pricing, que sí es la misma página en claro
  * y en oscuro — es a donde el chat manda al usuario cuando se le acaban los créditos.
+ * `cta`: reemplaza el botón "Ver Planes" por una acción propia de la página (p. ej. el
+ * formulario de /sector-publico: quien compra para una entidad no busca un plan personal).
  */
-export function LandingHeader({ themed = false }: { themed?: boolean } = {}): React.ReactElement {
+export function LandingHeader({ themed = false, cta }: { themed?: boolean; cta?: { label: string; href: string } } = {}): React.ReactElement {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
@@ -41,6 +43,11 @@ export function LandingHeader({ themed = false }: { themed?: boolean } = {}): Re
     { name: "Empresas", path: "/empresas", icon: Building2 },
     { name: "Ayuda", path: "/help", icon: BookOpen },
   ];
+
+  const ctaClass = cn(
+                "flex items-center gap-3 px-6 py-2.5 rounded-xl bg-zinc-950 text-white text-[11px] font-black uppercase tracking-[0.2em] shadow-2xl hover:bg-black transition-all active:scale-95 group-cta italic",
+                themed && "dark:border dark:border-zinc-700",
+              );
 
   return (
     <>
@@ -111,17 +118,18 @@ export function LandingHeader({ themed = false }: { themed?: boolean } = {}): Re
             >
               INGRESAR
             </button>
-            <button
-              onClick={() => navigate("/pricing")}
-              className={cn(
-                "flex items-center gap-3 px-6 py-2.5 rounded-xl bg-zinc-950 text-white text-[11px] font-black uppercase tracking-[0.2em] shadow-2xl hover:bg-black transition-all active:scale-95 group-cta italic",
-                themed && "dark:border dark:border-zinc-700",
-              )}
-            >
-              <Sparkles className="h-4 w-4 text-primary animate-pulse" />
-              Ver Planes
-              <ArrowRight className="h-4 w-4 group-hover-cta:translate-x-1 transition-transform" />
-            </button>
+            {cta ? (
+              <a href={cta.href} className={ctaClass}>
+                {cta.label}
+                <ArrowRight className="h-4 w-4 group-hover-cta:translate-x-1 transition-transform" />
+              </a>
+            ) : (
+              <button onClick={() => navigate("/pricing")} className={ctaClass}>
+                <Sparkles className="h-4 w-4 text-primary animate-pulse" />
+                Ver Planes
+                <ArrowRight className="h-4 w-4 group-hover-cta:translate-x-1 transition-transform" />
+              </button>
+            )}
 
             <button 
               className={cn(

@@ -126,7 +126,7 @@ export default function SectorPublico() {
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(JSON_LD)}</script>
       </Helmet>
-      <LandingHeader themed />
+      <LandingHeader themed cta={{ label: "Solicitar demo", href: "#solicitud" }} />
 
       <header className="pt-28 pb-16 sm:pt-32 sm:pb-24 bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-100 dark:border-zinc-800 overflow-hidden">
         <div className="container px-6 mx-auto max-w-6xl grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
@@ -204,6 +204,41 @@ export default function SectorPublico() {
         </div>
       </section>
 
+      <section id="ejemplo" className="scroll-mt-24 pb-20">
+        <div className="container px-6 mx-auto max-w-5xl">
+          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-900 dark:text-zinc-100 font-display mb-3">Así se ve una recomendación</h2>
+          <p className="text-zinc-500 dark:text-zinc-400 mb-8 max-w-2xl">Ejemplo ilustrativo con datos inventados. Primero el resumen para el comité; el detalle y las citas vienen debajo.</p>
+          <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-xl shadow-black/5 overflow-hidden">
+            <div className="flex items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-6 py-3">
+              <p className="text-sm font-black font-display text-zinc-900 dark:text-zinc-100">Resumen ejecutivo para el comité</p>
+              <span className="rounded-full bg-[#A855F7]/10 px-3 py-1 text-[11px] font-bold text-[#7E22CE] dark:text-[#C084FC]">Borrador</span>
+            </div>
+            <div className="grid gap-6 p-6 md:grid-cols-[1.2fr_1fr]">
+              <ul className="space-y-3 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+                <li><strong className="text-zinc-900 dark:text-zinc-100">Orden de elegibilidad sugerido:</strong> A, luego B. C no cumple un requisito no subsanable.</li>
+                <li><strong className="text-zinc-900 dark:text-zinc-100">Por qué:</strong> A cumple todos los habilitantes; B cumple si subsana el certificado de la p. 7; C no alcanza la liquidez mínima del pliego (1,1 frente a 1,2).</li>
+                <li><strong className="text-zinc-900 dark:text-zinc-100">A verificar antes de decidir:</strong> experiencia declarada por A (no verificable con los documentos entregados) y el parecido entre las propuestas B y C.</li>
+              </ul>
+              <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-900 p-4 text-sm">
+                <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Puntaje ponderable (fórmula visible)</p>
+                <p className="font-mono text-xs text-zinc-700 dark:text-zinc-300">Precio = 60 × (menor oferta ÷ oferta)</p>
+                <p className="font-mono text-xs text-zinc-700 dark:text-zinc-300">A: 60 × (900 ÷ 950) = 56,8</p>
+                <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">Cada operación queda escrita para que el comité la revise.</p>
+              </div>
+            </div>
+            <p className="border-t border-zinc-100 dark:border-zinc-800 px-6 py-3 text-xs italic text-zinc-500 dark:text-zinc-400">
+              Apoyo a la evaluación: la decisión corresponde al comité evaluador y al ordenador del gasto; valide con su asesoría jurídica.
+            </p>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#solicitud" className="inline-flex h-12 items-center gap-2 rounded-2xl bg-primary px-7 text-sm font-black uppercase tracking-widest text-primary-foreground shadow-lg shadow-black/10 hover:bg-primary/90 transition-colors">
+              Quiero verlo con mis pliegos <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <Link to="/a/licitaciones" className="text-sm font-bold text-zinc-700 dark:text-zinc-300 underline underline-offset-4">Probarlo con un caso de ejemplo</Link>
+          </div>
+        </div>
+      </section>
+
       <section id="reglas" className="scroll-mt-24 py-24 bg-zinc-950 text-zinc-100 relative overflow-hidden">
         <div className="absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-[#A855F7]/25 blur-3xl" aria-hidden="true" />
         <div className="container relative px-6 mx-auto max-w-5xl">
@@ -262,9 +297,17 @@ export default function SectorPublico() {
       </section>
 
       <section id="solicitud" className="scroll-mt-28 py-20 bg-zinc-50 dark:bg-zinc-900 border-t border-zinc-100 dark:border-zinc-800">
-        <div className="container px-6 mx-auto max-w-xl">
-          <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-zinc-900 dark:text-zinc-100 font-display mb-3">Hablemos con tu entidad</h2>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-8">Cuéntanos qué proceso evalúan y te mostramos cómo se vería con sus propios pliegos.</p>
+        <div className="container px-6 mx-auto max-w-5xl grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+          <div>
+            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-900 dark:text-zinc-100 font-display mb-4 max-w-[14ch]">Hablemos con tu entidad</h2>
+            <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed mb-6 max-w-sm">Cuéntanos qué proceso evalúan y te mostramos cómo se vería con sus propios pliegos.</p>
+            <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+              <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-emerald-600" aria-hidden="true" />Te respondemos por correo.</li>
+              <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-emerald-600" aria-hidden="true" />Hablamos antes del tratamiento de datos de tu entidad.</li>
+              <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-emerald-600" aria-hidden="true" />Sin compromiso ni pago.</li>
+            </ul>
+          </div>
+          <div>
           {enviado ? (
             <div className="rounded-3xl border border-emerald-500/30 bg-white dark:bg-zinc-950 p-10 text-center">
               <CheckCircle2 className="mx-auto mb-4 h-8 w-8 text-emerald-600" aria-hidden="true" />
@@ -305,6 +348,7 @@ export default function SectorPublico() {
               <input type="text" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} autoComplete="off" tabIndex={-1} aria-hidden="true" className="absolute -left-[9999px] top-0 h-px w-px opacity-0" />
             </form>
           )}
+          </div>
         </div>
       </section>
 
