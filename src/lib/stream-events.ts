@@ -56,6 +56,8 @@ const ACCOUNT_LABEL: Record<string, string> = {
   get_my_projects: "Revisando tus proyectos…",
   get_my_assets: "Revisando tus archivos guardados…",
   get_my_usage: "Revisando tu plan y tus créditos…",
+  buscar_procesos_secop: "Buscando procesos en SECOP…",
+  listar_documentos_proceso: "Consultando los documentos del proceso en SECOP…",
 };
 
 /** Qué se le muestra al usuario mientras pasa. "" = nada que mostrar. */

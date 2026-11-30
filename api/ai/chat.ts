@@ -12,6 +12,7 @@ import { getSessionUser, getProfile } from "../_lib/session.js";
 import { spendCredits, refundCredits, consumeFreeMessage, logSpend, FREE_DAILY_MESSAGE_LIMIT, PAID_PLAN_DAILY_MESSAGE_LIMIT, FREE_LIMIT_EXEMPT_EMAILS } from "../_lib/credits.js";
 import { CHAT_MODELS, DEFAULT_MODEL_ID, FREE_ONLY_MODE, canAccessModel, freeFallbacks, getModel, isUpstreamFree, normalizeTier } from "../../src/lib/ai/models.js";
 import { tavilySearch, WEB_SEARCH_TOOL } from "../_lib/search.js";
+import { SECOP_TOOLS, SECOP_TOOLS_NOTE, LICITACIONES_MARKER, ejecutarSecopTool, isSecopToolName } from "../_lib/secop.js";
 import { USER_DATA_TOOLS, isUserDataToolName } from "../_lib/userDataTools.js";
 import { getUserProjects, getUserAssets, getUserUsage } from "../_lib/userData.js";
 import { DOC_ANALYSIS_PROMPT, DOC_RULES_MARKER, docBlock, sanitizeDocuments, type DocPayload } from "../../src/lib/doc-context.js";
@@ -245,6 +246,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // diga el documento" en el system prompt.
   const docs = sanitizeDocuments(body.documents);
   const TAVILY_API_KEY = process.env.TAVILY_API_KEY;
+  // El Experto Licitaciones (lo reconoce su prompt) puede buscar procesos en SECOP: datos abiertos,
+  // solo lectura, sin costo. Lo decide el servidor, no el cliente: nadie más recibe estas herramientas.
+  const secopOn = (body.systemPrompt ?? "").includes(LICITACIONES_MARKER);
 
   // Añadidos al prompt que decide el servidor, no el cliente:
   //  - las reglas de documentos (el cliente ya las manda cuando hay documentos en el
@@ -255,6 +259,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const extras = [
     docs.length && !(body.systemPrompt ?? "").includes(DOC_RULES_MARKER) ? DOC_ANALYSIS_PROMPT : "",
     TAVILY_API_KEY ? "" : NO_SEARCH_NOTE,
+    secopOn ? SECOP_TOOLS_NOTE : "",
   ].filter(Boolean);
   const systemPrompt = [body.systemPrompt, ...extras].filter(Boolean).join("\n\n");
 
@@ -277,7 +282,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
   });
 
-  const toolDefs = [...(TAVILY_API_KEY ? [WEB_SEARCH_TOOL] : []), ...USER_DATA_TOOLS];
+  const toolDefs = [...(TAVILY_API_KEY ? [WEB_SEARCH_TOOL] : []), ...USER_DATA_TOOLS, ...(secopOn ? SECOP_TOOLS : [])];
   const callModel = (modelo: string, msgs: ChatMessage[], withTools: boolean) => {
     // `withTools` solo llega en false en la última ronda permitida. A un gratuito hay que
     // decírselo dos veces (ver FINAL_ANSWER_NOTE); a los de pago se les sigue mandando la
@@ -476,7 +481,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       !cutForTime &&
       current.finishReason === "tool_calls" &&
       current.toolCall &&
-      (current.toolCall.name === "web_search" || isUserDataToolName(current.toolCall.name)) &&
+      (current.toolCall.name === "web_search" || isUserDataToolName(current.toolCall.name) || (secopOn && isSecopToolName(current.toolCall.name))) &&
       toolRound < MAX_TOOL_ROUNDS
     ) {
       toolRound++;
@@ -524,6 +529,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           // tiene que poder apagar el "buscando…" en vez de dejarlo colgado.
           emit({ type: "sources", query: searchQuery, sources: fuentes, credits: searchCreditCharged ? SEARCH_TOOL_COST : 0 });
         }
+      } else if (isSecopToolName(toolCall.name)) {
+        // Datos abiertos de SECOP: solo lectura, sin costo. `ejecutarSecopTool` nunca lanza.
+        emit({ type: "account", tool: toolCall.name });
+        toolResultContent = await ejecutarSecopTool(toolCall.name, toolCall.argsText, abortController.signal);
       } else {
         // Herramientas de datos del usuario — solo lectura, sin costo (ver
         // el comentario al tope de api/_lib/userDataTools.ts).
