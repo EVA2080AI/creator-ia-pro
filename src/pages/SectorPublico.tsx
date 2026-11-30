@@ -16,6 +16,7 @@ import { Footer } from "@/components/Footer";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { validarContacto } from "@/lib/contact";
+import { EntidadAnimacion } from "@/components/sector-publico/EntidadAnimacion";
 
 const PASOS = [
   { icon: FileSearch, title: "Cargas el pliego y las propuestas", desc: "PDF, Word o texto. La IA extrae del pliego los requisitos habilitantes, las fórmulas, los pesos y las causales de rechazo." },
@@ -41,6 +42,14 @@ const LIMITES = [
   "No lee PDF escaneados como imagen (sin texto seleccionable) ni archivos .doc antiguos.",
   "Puede equivocarse: cada hallazgo trae su cita para que el comité lo verifique en el original.",
   "No sustituye la asesoría jurídica ni el criterio del comité.",
+];
+
+// Qué se instalaría en un piloto dentro de la entidad (sección #en-su-entidad, 2026-11-30).
+const EN_SU_ENTIDAD = [
+  { tag: "01 · INTERFAZ", title: "Creator IA", desc: "Chat, agentes y permisos por rol, abiertos solo desde la red interna." },
+  { tag: "02 · MODELO", title: "Modelo de lenguaje local", desc: "Un modelo abierto que corre en un servidor con GPU de la entidad." },
+  { tag: "03 · CONOCIMIENTO", title: "Base RAG", desc: "Normas, expedientes y pliegos indexados adentro; cada respuesta cita su fuente." },
+  { tag: "04 · CONTROL", title: "Bitácora y perímetro", desc: "Cada consulta queda registrada y los datos no salen de la red interna." },
 ];
 
 // Datos estructurados para buscadores (propuesta de Joha: "todo lo que es SEO"). Solo lo que la página
@@ -304,6 +313,37 @@ export default function SectorPublico() {
               Para generar la respuesta, ese texto lo procesa el proveedor del modelo de IA. Si tu entidad exige condiciones de tratamiento de datos,
               hablemos antes de cargar información reservada.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Propuesta, no producto: hoy Creator IA corre en la nube (lo dice la sección de arriba). */}
+      <section id="en-su-entidad" aria-labelledby="en-su-entidad-titulo" className="scroll-mt-24 overflow-hidden bg-[#04080f] py-20 text-zinc-100 sm:py-24">
+        <div className="container px-6 mx-auto max-w-6xl">
+          <p className="mb-4 font-mono text-xs font-semibold tracking-[0.16em] text-[#2bd68a]">{"// DESPLIEGUE PRIVADO · PROPUESTA"}</p>
+          <h2 id="en-su-entidad-titulo" className="mb-4 max-w-[20ch] font-display text-3xl font-black tracking-tight sm:text-5xl">¿Y si la información no puede salir de la entidad?</h2>
+          <p className="mb-10 max-w-2xl leading-relaxed text-zinc-400">
+            Proponemos un piloto con Creator IA dentro de la entidad: la plataforma, el modelo de lenguaje y la base de conocimiento (RAG)
+            corren en sus servidores. La animación es un ejemplo ilustrativo de cómo viajaría una consulta sin salir de la red interna.
+          </p>
+          <EntidadAnimacion />
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {EN_SU_ENTIDAD.map((p) => (
+              <li key={p.tag} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                <p className="mb-2 font-mono text-[11px] font-semibold tracking-[0.12em] text-[#2bd68a]">{p.tag}</p>
+                <h3 className="mb-1.5 font-display text-lg font-black">{p.title}</h3>
+                <p className="text-sm leading-relaxed text-zinc-400">{p.desc}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-2xl text-sm leading-relaxed text-zinc-400">
+              Hoy Creator IA funciona en la nube, como se explica arriba. Llevarlo a los servidores de una entidad es una propuesta de piloto que se
+              define con cada entidad: no es todavía un servicio disponible.
+            </p>
+            <a href="#solicitud" className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-2xl bg-white px-7 text-sm font-black uppercase tracking-widest text-zinc-950 shadow-lg shadow-black/30 transition-colors hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2bd68a]">
+              Conversemos un piloto <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </section>
