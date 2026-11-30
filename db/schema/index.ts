@@ -8,3 +8,4 @@ export * from "./canvas.js";
 export * from "./tickets.js";
 export * from "./acuerdos.js";
 export * from "./basalt.js";
+export * from "./leads.js";

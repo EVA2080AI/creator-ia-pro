@@ -4,6 +4,7 @@
 // mas no adjudicar"). Nada de cifras de ahorro ni promesas que no se hayan medido.
 // El formulario reutiliza /api/contact igual que /empresas.
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import {
@@ -90,6 +91,8 @@ export default function SectorPublico() {
   const [entidad, setEntidad] = useState("");
   const [nombre, setNombre] = useState("");
   const [cargo, setCargo] = useState("");
+  const [telefono, setTelefono] = useState("");
+  const plan = new URLSearchParams(useSearchParams()[0]).get("plan")?.slice(0, 40) || null;
   const [email, setEmail] = useState("");
   const [mensaje, setMensaje] = useState("");
   const [website, setWebsite] = useState(""); // señuelo anti-bot, invisible
@@ -102,7 +105,12 @@ export default function SectorPublico() {
     const payload = {
       name: nombre,
       email,
-      subject: `Sector público: ${entidad.trim()}`.slice(0, 150),
+      subject: `${plan ? `Plan ${plan}` : "Sector público"}: ${entidad.trim()}`.slice(0, 150),
+      entidad: entidad.trim(),
+      cargo: cargo.trim(),
+      telefono: telefono.trim(),
+      origen: plan ? "pricing" : "sector-publico",
+      plan,
       message: [`Entidad: ${entidad.trim()}`, `Contacto: ${nombre.trim()}`, `Cargo: ${cargo.trim() || "—"}`, "", mensaje.trim() || "Sin detalle adicional."].join("\n"),
     };
     const problema = validarContacto(payload);
@@ -135,7 +143,7 @@ export default function SectorPublico() {
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(JSON_LD)}</script>
       </Helmet>
-      <LandingHeader themed cta={{ label: "Solicitar demo", href: "#solicitud" }} />
+      <LandingHeader themed cta={{ label: "Empezar ahora", href: "#solicitud" }} />
 
       <header className="pt-28 pb-16 sm:pt-32 sm:pb-24 bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-100 dark:border-zinc-800 overflow-hidden">
         <div className="container px-6 mx-auto max-w-6xl grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
@@ -354,7 +362,7 @@ export default function SectorPublico() {
             <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-900 dark:text-zinc-100 font-display mb-4 max-w-[14ch]">Hablemos con tu entidad</h2>
             <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed mb-6 max-w-sm">Cuéntanos qué proceso evalúan y te mostramos cómo se vería con sus propios pliegos.</p>
             <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
-              <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-emerald-600" aria-hidden="true" />Te respondemos por correo.</li>
+              <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-emerald-600" aria-hidden="true" />Un representante te contacta por correo o teléfono.</li>
               <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-emerald-600" aria-hidden="true" />Hablamos antes del tratamiento de datos de tu entidad.</li>
               <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-emerald-600" aria-hidden="true" />Sin compromiso ni pago.</li>
             </ul>
@@ -369,7 +377,7 @@ export default function SectorPublico() {
           ) : (
             <form onSubmit={handleSubmit} className="relative rounded-3xl border border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-8 space-y-5 shadow-sm">
               <div className="space-y-2">
-                <label htmlFor="sp-entidad" className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Entidad</label>
+                <label htmlFor="sp-entidad" className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Entidad o empresa</label>
                 <Input id="sp-entidad" value={entidad} onChange={(e) => setEntidad(e.target.value)} placeholder="Nombre de la entidad" required maxLength={100} autoComplete="organization" className="h-12" />
               </div>
               <div className="grid sm:grid-cols-2 gap-5">
@@ -387,12 +395,16 @@ export default function SectorPublico() {
                 <Input id="sp-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={200} autoComplete="email" className="h-12" />
               </div>
               <div className="space-y-2">
+                <label htmlFor="sp-telefono" className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Teléfono <span className="text-zinc-500">(opcional)</span></label>
+                <Input id="sp-telefono" type="tel" value={telefono} onChange={(e) => setTelefono(e.target.value)} maxLength={40} autoComplete="tel" className="h-12" />
+              </div>
+              <div className="space-y-2">
                 <label htmlFor="sp-mensaje" className="text-sm font-medium text-zinc-700 dark:text-zinc-300">¿Qué procesos evalúan? <span className="text-zinc-500">(opcional)</span></label>
                 <Textarea id="sp-mensaje" value={mensaje} onChange={(e) => setMensaje(e.target.value)} maxLength={4000} rows={4} />
               </div>
               <button type="submit" disabled={enviando} className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary text-sm font-black uppercase tracking-widest text-primary-foreground shadow-lg shadow-black/10 hover:bg-primary/90 transition-colors disabled:opacity-60">
                 {enviando ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="h-4 w-4" aria-hidden="true" />}
-                {enviando ? "Enviando…" : "Enviar solicitud"}
+                {enviando ? "Enviando…" : "Empezar ahora"}
               </button>
               <p className="text-[11px] text-zinc-500 dark:text-zinc-400 text-center">
                 Al enviar aceptas nuestra <Link to="/privacy" className="underline">Política de Privacidad</Link>.

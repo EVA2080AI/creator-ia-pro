@@ -1,4 +1,4 @@
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useEffect, useState, useRef } from "react";
 import { Helmet } from "react-helmet-async";
 import { useAuth } from "@/hooks/useAuth";
@@ -20,30 +20,6 @@ import { PaymentReturn } from "@/components/billing/PaymentReturn";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const PLANS = [
-  {
-    key: "free" as const,
-    name: "Free",
-    price: 0,
-    priceLabel: "$0",
-    credits: 5,
-    creditsLabel: "5 créditos de por vida",
-    description: "Para explorar el potencial de la IA sin compromiso.",
-    color: "#64748B",
-    // chipColor: el texto "N créditos" mide 11px → WCAG pide 4.5:1, y ningún color
-    // único pasa sobre bg-zinc-100 Y dark:bg-zinc-800 (los umbrales se cruzan).
-    // Un tono por modo, misma familia que `color`. Análisis: memoria del proyecto.
-    chipColor: { light: "#475569", dark: "#94A3B8" },
-    gradient: "from-slate-500/10 to-slate-500/5",
-    border: "border-slate-200",
-    icon: Zap,
-    badge: "Para empezar",
-    features: [
-      { label: "5 créditos totales", highlight: true },
-      { label: "Studio creativo básico", highlight: true },
-      { label: "Acceso a modelos estándar", highlight: false },
-      { label: "Soporte comunitario", highlight: false },
-    ],
-  },
   {
     key: "creador" as const,
     name: "Creador",
@@ -132,6 +108,30 @@ const PLANS = [
       { label: "Usuarios adicionales del equipo", highlight: true },
       { label: "Integraciones y API disponibles", highlight: true },
       { label: "Gerente de cuenta dedicado", highlight: false },
+    ],
+  },
+  {
+    key: "sector-publico" as const,
+    name: "Sector público",
+    price: 0,
+    priceLabel: "A medida",
+    credits: 0,
+    creditsLabel: "Según el proceso",
+    description: "Para entidades que evalúan licitaciones: la IA recomienda, el comité decide.",
+    color: "#2BD68A",
+    chipColor: { light: "#047857", dark: "#2BD68A" },
+    gradient: "from-emerald-500/10 to-emerald-500/5",
+    border: "border-emerald-500/20",
+    glow: "rgba(43, 214, 138, 0.15)",
+    icon: Shield,
+    badge: "Entidades públicas",
+    isContact: true,
+    features: [
+      { label: "Experto Licitaciones: matriz de habilitantes con citas", highlight: true },
+      { label: "Recomienda, nunca adjudica: decide el comité", highlight: true },
+      { label: "Búsqueda de procesos en SECOP", highlight: true },
+      { label: "Piloto dentro de la entidad (datos reservados)", highlight: false },
+      { label: "Acompañamiento de un representante", highlight: false },
     ],
   },
   {
@@ -276,8 +276,8 @@ export default function Pricing() {
   return (
     <>
       <Helmet>
-        <title>Planes y Precios — Creator IA Pro (Desde $0)</title>
-        <meta name="description" content="6 planes flexibles: Free, Creador ($149.900), Pro ($349.900), Agencia ($699.900), Pyme y Empresarial. Paga en pesos colombianos con Bold." />
+        <title>Planes y Precios — Creator IA Pro</title>
+        <meta name="description" content="Planes para empresas: Creador, Pro, Agencia, Pyme, Sector público y Empresarial. Habla con un representante." />
         <meta name="keywords" content="precios IA, planes GPT-5, Bold Colombia, créditos IA, suscripción IA" />
         <meta name="robots" content="index, follow" />
 
@@ -285,13 +285,13 @@ export default function Pricing() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://creator-ia.com/pricing" />
         <meta property="og:title" content="Planes y Precios — Creator IA Pro" />
-        <meta property="og:description" content="6 planes desde $0. Paga en pesos colombianos con Bold. GPT-5, Claude, Gemini incluidos." />
+        <meta property="og:description" content="Planes para empresas y sector público. Habla con un representante." />
         <meta property="og:image" content="https://creator-ia.com/og-image.png" />
 
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:title" content="Planes y Precios — Creator IA Pro" />
-        <meta property="twitter:description" content="6 planes desde $0. Paga en COP con Bold." />
+        <meta property="twitter:description" content="Planes para empresas y sector público." />
         <meta property="twitter:image" content="https://creator-ia.com/og-image.png" />
 
         <link rel="canonical" href="https://creator-ia.com/pricing" />
@@ -354,7 +354,7 @@ export default function Pricing() {
           </div>
 
           <section className="px-6 mb-32">
-            <div className="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+            <div className="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {PLANS.map((plan, idx) => {
                 const isPopular = plan.badge === "Más popular";
                 const displayPrice = plan.price;
@@ -433,31 +433,15 @@ export default function Pricing() {
                       ))}
                     </ul>
 
-                    {isContact ? (
-                      <a
-                        href="mailto:hola@creator-ia.com?subject=Plan Empresarial Creator IA Pro"
-                        className="w-full py-3.5 rounded-xl text-[11px] font-black uppercase tracking-[0.15em] transition-all bg-primary text-primary-foreground hover:bg-primary/90 flex items-center justify-center gap-2"
-                      >
-                        Contactar representante <ArrowRight className="h-3.5 w-3.5" />
-                      </a>
-                    ) : (
-                      <button
-                        onClick={() => plan.key === "free" ? navigate(isLoggedIn ? "/a/basalt" : "/auth?mode=signup") : handleBoldAction(plan.key)}
-                        disabled={loadingAction === plan.key}
-                        className={cn(
-                          "w-full py-3.5 rounded-xl text-[11px] font-black uppercase tracking-[0.15em] transition-all relative overflow-hidden group/btn",
-                          isPopular ? "bg-primary text-primary-foreground hover:bg-primary/90" : "bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-200"
-                        )}
-                      >
-                        {loadingAction === plan.key ? (
-                          <Loader2 className="h-4 w-4 animate-spin mx-auto" />
-                        ) : (
-                          <span className="flex items-center justify-center gap-2">
-                            {plan.key === "free" ? (isLoggedIn ? "Ir a Basalt" : "Crear cuenta gratis") : "Empezar ahora"} <ArrowRight className="h-3.5 w-3.5 group-hover/btn:translate-x-1 transition-transform" />
-                          </span>
-                        )}
-                      </button>
-                    )}
+                    <Link
+                      to={`/sector-publico?plan=${plan.key}#solicitud`}
+                      className={cn(
+                        "w-full py-3.5 rounded-xl text-[11px] font-black uppercase tracking-[0.15em] transition-all flex items-center justify-center gap-2 group/btn",
+                        isPopular || isContact ? "bg-primary text-primary-foreground hover:bg-primary/90" : "bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-200"
+                      )}
+                    >
+                      Empezar ahora <ArrowRight className="h-3.5 w-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                    </Link>
                   </motion.div>
                 );
               })}

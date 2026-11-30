@@ -44,16 +44,6 @@ const PRODUCTS = [
 
 const PLANS = [
   {
-    name: "Free",
-    price: "$0",
-    per: "/mes",
-    credits: "5 créditos",
-    color: "#64748B",
-    description: "Para explorar el potencial de la IA",
-    badge: "Para empezar",
-    features: ["Basalt IA básico", "5 créditos totales", "Modelos estándar", "Soporte comunitario"]
-  },
-  {
     name: "Creador",
     price: "$149.900",
     per: "COP/mes",
@@ -94,6 +84,17 @@ const PLANS = [
     features: ["20.000 créditos/mes", "Todo del plan Agencia", "Usuarios adicionales del equipo", "Integraciones y API disponibles", "Gerente de cuenta"]
   },
   {
+    name: "Sector público",
+    price: "A medida",
+    per: "",
+    credits: "Según el proceso",
+    color: "#2BD68A",
+    badge: "Entidades públicas",
+    description: "Evaluación de licitaciones: la IA recomienda, el comité decide",
+    isContact: true,
+    features: ["Experto Licitaciones con matriz y citas", "Recomienda, nunca adjudica", "Búsqueda de procesos en SECOP", "Piloto dentro de la entidad", "Acompañamiento de un representante"]
+  },
+  {
     name: "Empresarial",
     price: "A medida",
     per: "",
@@ -108,7 +109,7 @@ const PLANS = [
 const TRUST = [
   { icon: Shield,  text: "SSL + datos seguros",     sub: "Neon + Vercel Edge" },
   { icon: Zap,     text: "Encriptación AES-256",    sub: "Cumple Ley 1581 (Colombia)" },
-  { icon: Users,   text: "Sin tarjeta para empezar", sub: "Plan gratuito disponible" },
+  { icon: Users,   text: "Acompañamiento humano", sub: "Un representante te contacta" },
   { icon: Star,    text: "Modelos top del mundo",    sub: "Claude · GPT · Flux" },
 ];
 
@@ -117,7 +118,7 @@ const TRUST = [
 const STATS = [
   { value: "12+", label: "Herramientas de IA", icon: Wand2 },
   { value: "1", label: "Asistente para crear apps, imágenes y texto: Basalt IA", icon: Layers },
-  { value: "5", label: "Créditos gratis para empezar, sin tarjeta", icon: Zap },
+  { value: "24 h", label: "Un representante te contacta tras tu solicitud", icon: Zap },
   { value: "AES-256", label: "Encriptación de tus datos", icon: Shield },
 ];
 
@@ -161,8 +162,8 @@ const HOW_IT_WORKS = [
 const GUARANTEES = [
   {
     icon: Zap,
-    title: "Empezás gratis, sin tarjeta",
-    content: "5 créditos para probar Basalt IA antes de pagar nada.",
+    title: "Te acompaña un representante",
+    content: "Cuéntanos qué necesitas y te contactamos para mostrártelo con tu caso.",
   },
   {
     icon: Shield,
@@ -550,12 +551,12 @@ export default function Index() {
                 className="flex flex-col sm:flex-row items-center justify-center gap-4"
               >
                 <motion.button
-                  onClick={() => navigate("/auth")}
+                  onClick={() => navigate("/sector-publico#solicitud")}
                   whileHover={{ scale: 1.03, boxShadow: "0 20px 40px -10px rgba(0,0,0,0.35)" }}
                   whileTap={{ scale: 0.98 }}
                   className="group flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-zinc-900 to-zinc-800 text-white text-[15px] font-black hover:from-zinc-800 hover:to-zinc-700 transition-all shadow-xl"
                 >
-                  Comenzar gratis
+                  Empezar ahora
                   <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </motion.button>
                 <motion.button
@@ -866,10 +867,10 @@ export default function Index() {
                   <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                 </button>
                 <button
-                  onClick={() => navigate("/auth")}
+                  onClick={() => navigate("/sector-publico#solicitud")}
                   className="inline-flex items-center gap-2 px-6 py-4 rounded-full text-sm font-black uppercase tracking-widest text-zinc-600 hover:text-zinc-900 transition-colors"
                 >
-                  Probar gratis primero
+                  Hablar con un representante
                 </button>
               </motion.div>
             </div>
@@ -1155,7 +1156,7 @@ export default function Index() {
                         ))}
                       </ul>
                       <motion.button
-                        onClick={() => navigate("/pricing")}
+                        onClick={() => navigate(`/sector-publico?plan=${encodeURIComponent(plan.name.toLowerCase().replace(/\s+/g, "-").normalize("NFD").replace(/[\u0300-\u036f]/g, ""))}#solicitud`)}
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.97 }}
                         className={`w-full py-3 rounded-xl text-[13px] font-black uppercase tracking-wider transition-all ${
@@ -1166,7 +1167,7 @@ export default function Index() {
                               : 'border border-zinc-200 text-zinc-600 hover:text-zinc-900 hover:border-zinc-300 hover:bg-zinc-50'
                         }`}
                       >
-                        {plan.isContact ? 'Contactar' : `Elegir ${plan.name}`}
+                        Empezar ahora
                       </motion.button>
                     </div>
                   </motion.div>
@@ -1207,7 +1208,7 @@ export default function Index() {
                   >
                     <Sparkles className="h-3 w-3" />
                   </motion.span>
-                  Comienza gratis — Sin tarjeta
+                  Empieza ahora — te contactamos
                 </div>
               </motion.div>
               <motion.h2 variants={fadeUp} custom={0.1} className="text-4xl md:text-6xl font-black tracking-tight mb-6 leading-tight">
@@ -1222,7 +1223,7 @@ export default function Index() {
 
               {/* Feature bullets */}
               <motion.div variants={fadeUp} custom={0.3} className="flex flex-wrap justify-center gap-4 mb-10">
-                {["5 créditos gratis", "Sin compromiso", "Cancela cuando quieras"].map((item, i) => (
+                {["Sin compromiso", "Un representante te contacta", "Cancela cuando quieras"].map((item, i) => (
                   <div key={i} className="flex items-center gap-2 text-[13px] text-zinc-400">
                     <CheckCircle2 className="h-4 w-4 text-primary" />
                     {item}
@@ -1232,12 +1233,12 @@ export default function Index() {
 
               <motion.div variants={fadeUp} custom={0.4} className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <motion.button
-                  onClick={() => navigate("/auth")}
+                  onClick={() => navigate("/sector-publico#solicitud")}
                   whileHover={{ scale: 1.03, boxShadow: "0 20px 40px -10px rgba(0,0,0,0.35)" }}
                   whileTap={{ scale: 0.98 }}
                   className="flex items-center gap-2.5 px-10 py-4 rounded-full bg-white text-zinc-900 text-[15px] font-black hover:bg-zinc-100 transition-all shadow-xl"
                 >
-                  Crear cuenta gratis <ArrowRight className="h-5 w-5" />
+                  Empezar ahora <ArrowRight className="h-5 w-5" />
                 </motion.button>
                 <motion.button
                   onClick={() => navigate("/pricing")}
