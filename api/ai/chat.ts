@@ -532,7 +532,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       } else if (isSecopToolName(toolCall.name)) {
         // Datos abiertos de SECOP: solo lectura, sin costo. `ejecutarSecopTool` nunca lanza.
         emit({ type: "account", tool: toolCall.name });
+        const t0 = Date.now();
         toolResultContent = await ejecutarSecopTool(toolCall.name, toolCall.argsText, abortController.signal);
+        console.log(`[secop] ${toolCall.name} ${Date.now() - t0}ms, ${toolResultContent.length} bytes${toolResultContent.includes('"error"') ? " (error)" : ""}`);
       } else {
         // Herramientas de datos del usuario — solo lectura, sin costo (ver
         // el comentario al tope de api/_lib/userDataTools.ts).
