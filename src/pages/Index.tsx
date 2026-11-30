@@ -3,7 +3,7 @@
  * Motion-enhanced with Framer Motion: staggered entrances, floating mockup,
  * animated aurora, scroll-triggered reveals, marquee ticker, and hover lifts.
  */
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useRef } from "react";
 import { Helmet } from "react-helmet-async";
 import { useAuth } from "@/hooks/useAuth";
@@ -1285,17 +1285,18 @@ export default function Index() {
                 <div>
                   <h4 className="text-white font-bold text-[13px] mb-4">Producto</h4>
                   <ul className="space-y-2">
+                    {/* Enlaces de verdad (no botones con navigate) para que los buscadores los sigan.
+                        Empresas y Sector público no tenían enlace desde la portada (2026-11-30). */}
                     {[
                       { label: "Basalt IA", path: "/a/basalt" },
                       { label: "Precios", path: "/pricing" },
+                      { label: "Para empresas", path: "/empresas" },
+                      { label: "Sector público", path: "/sector-publico" },
                     ].map((item) => (
                       <li key={item.label}>
-                        <button
-                          onClick={() => navigate(item.path)}
-                          className="text-zinc-400 text-[12px] hover:text-white transition-colors"
-                        >
+                        <Link to={item.path} className="text-zinc-400 text-[12px] hover:text-white transition-colors">
                           {item.label}
-                        </button>
+                        </Link>
                       </li>
                     ))}
                   </ul>
