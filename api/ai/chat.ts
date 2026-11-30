@@ -573,13 +573,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       // que Vercel mate la función a mitad de la respuesta.
       if (STREAM_DEADLINE_MS - (Date.now() - startedAt) < 6_000) { cutForTime = true; break; }
       try {
+        const t1 = Date.now();
         const upstreamNext = await callOpenRouter(currentMessages, offerToolsAgain);
-        if (!upstreamNext.ok || !upstreamNext.body) break;
+        console.log(`[ai/chat] ronda ${toolRound}: ${modelId} respondió ${upstreamNext.status} en ${Date.now() - t1}ms`);
+        if (!upstreamNext.ok || !upstreamNext.body) {
+          console.warn(`[ai/chat] ronda ${toolRound} falló: ${(await upstreamNext.text().catch(() => "")).slice(0, 300)}`);
+          break;
+        }
         current = await streamAndCollect(upstreamNext);
+        console.log(`[ai/chat] ronda ${toolRound}: stream terminó en ${Date.now() - t1}ms, finish=${current.finishReason}, ${current.full.length} caracteres, herramienta=${current.toolCall?.name ?? "-"}`);
         full += current.full;
         sawAnyContent = sawAnyContent || current.sawAnyContent;
         cutForTime = current.timedOut;
-      } catch {
+      } catch (err) {
+        console.warn(`[ai/chat] ronda ${toolRound} lanzó:`, err instanceof Error ? err.message : err);
         /* la respuesta previa ya se streameó — si esta vuelta falla, el
            usuario se queda con lo que ya vio en vez de perder todo. */
         break;
