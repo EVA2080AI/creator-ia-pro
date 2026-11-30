@@ -15,6 +15,7 @@ export function Footer({ themed = false }: { themed?: boolean } = {}) {
         { name: "Basalt IA", path: "/a/basalt" },
         { name: "Precios", path: "/pricing" },
         { name: "Para empresas", path: "/empresas" },
+        { name: "Sector público", path: "/sector-publico" },
       ]
     },
     {

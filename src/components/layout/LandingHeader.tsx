@@ -3,7 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Menu, X, Sparkles, Code2, Building2,
-  CreditCard, BookOpen, ArrowRight, Layers, type LucideIcon
+  CreditCard, BookOpen, ArrowRight, Layers, Landmark, type LucideIcon
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { cn } from "@/lib/utils";
@@ -41,11 +41,13 @@ export function LandingHeader({ themed = false, cta }: { themed?: boolean; cta?:
     { name: "Basalt IA", path: "/a/basalt", icon: Code2 },
     { name: "Planes", path: "/pricing", icon: CreditCard },
     { name: "Empresas", path: "/empresas", icon: Building2 },
+    // /sector-publico existía sin un solo enlace en el sitio: solo se llegaba con la URL (2026-11-30)
+    { name: "Sector público", path: "/sector-publico", icon: Landmark },
     { name: "Ayuda", path: "/help", icon: BookOpen },
   ];
 
   const ctaClass = cn(
-                "flex items-center gap-3 px-6 py-2.5 rounded-xl bg-zinc-950 text-white text-[11px] font-black uppercase tracking-[0.2em] shadow-2xl hover:bg-black transition-all active:scale-95 group-cta italic",
+                "flex items-center gap-3 whitespace-nowrap px-6 py-2.5 rounded-xl bg-zinc-950 text-white text-[11px] font-black uppercase tracking-[0.2em] shadow-2xl hover:bg-black transition-all active:scale-95 group-cta italic",
                 themed && "dark:border dark:border-zinc-700",
               );
 
@@ -68,7 +70,7 @@ export function LandingHeader({ themed = false, cta }: { themed?: boolean; cta?:
             <div className="absolute -inset-x-4 -inset-y-2 bg-primary bg-opacity-5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
             {NAV_LINKS.map((link) => {
               const Icon = link.icon;
               if (link.external) {
@@ -78,7 +80,7 @@ export function LandingHeader({ themed = false, cta }: { themed?: boolean; cta?:
                     href={link.path}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[13px] font-bold text-zinc-500 hover:text-primary transition-colors flex items-center gap-2 group-link"
+                    className="whitespace-nowrap text-[13px] font-bold text-zinc-500 hover:text-primary transition-colors flex items-center gap-2 group-link"
                   >
                     <Icon className="h-4 w-4 opacity-40 group-hover-link:opacity-100 group-hover-link:animate-pulse" />
                     {link.name}
@@ -94,7 +96,7 @@ export function LandingHeader({ themed = false, cta }: { themed?: boolean; cta?:
                 <Link
                   key={link.name}
                   to={link.path}
-                  className="text-[13px] font-bold text-zinc-500 hover:text-primary transition-colors flex items-center gap-2 group-link"
+                  className="whitespace-nowrap text-[13px] font-bold text-zinc-500 hover:text-primary transition-colors flex items-center gap-2 group-link"
                 >
                   <Icon className="h-4 w-4 opacity-40 group-hover-link:opacity-100 group-hover-link:animate-pulse" />
                   {link.name}
